@@ -1401,6 +1401,59 @@
     @media (max-width: 480px) {
       .card { width: 100%; max-width: 360px; }
     }
+
+    /* ══════════════════════════════
+       RTL & ARABIC FIXES + MOBILE OVERFLOW
+    ══════════════════════════════ */
+    html[lang="ar"] body {
+      font-size: 1.05rem;
+    }
+    
+    html[lang="ar"] .hero h1 {
+      font-size: clamp(38px, 8vw, 86px);
+      line-height: 1.3;
+    }
+    
+    html[lang="ar"] .nav-center a,
+    html[lang="ar"] .nav-login-btn,
+    html[lang="ar"] .cart-btn {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    html[lang="ar"] .search-icon {
+      left: auto;
+      right: 18px;
+    }
+
+    html[lang="ar"] .search-box input {
+      padding: 14px 48px 14px 24px;
+      font-size: 16px;
+    }
+
+    html[lang="ar"] .price .old-price {
+      margin-left: 6px;
+      margin-right: 0;
+    }
+
+    html[lang="ar"] .promo-banner h2 {
+      line-height: 1.4;
+    }
+
+    html[lang="ar"] .stats-bar {
+      direction: rtl;
+    }
+
+    /* Mobile header spacing fix */
+    @media (max-width: 768px) {
+      .nav-login-btn { display: none !important; }
+      .nav-right { gap: 8px; }
+      #languageSelect { padding: 6px 8px; font-size: 12px; }
+      .cart-btn { padding: 8px 12px; font-size: 12px; }
+      .nav-logo-text { font-size: 16px; letter-spacing: 1px; }
+      .nav-logo img { height: 40px; }
+    }
   </style>
 </head>
 
@@ -1424,7 +1477,7 @@
         <option value="ar">العربية</option>
         <option value="en" selected>English</option>
       </select>
-      <button class="nav-login-btn auth-trigger" id="signupBtn" onclick="openLogin()">Login / Sign Up</button>
+      <button class="nav-login-btn auth-trigger" id="signupBtn" onclick="openLogin()">Sign Up</button>
       <button class="cart-btn" id="cartOpenBtn" aria-label="Open cart">
         🛒 Cart <span class="cart-count" id="cartCount">0</span>
       </button>
@@ -1440,7 +1493,7 @@
     <a href="#collection" onclick="closeMobileNav()">Collection</a>
     <a href="#about" onclick="closeMobileNav()">About</a>
     <a href="https://wa.me/201002398698" target="_blank">Contact</a>
-    <a href="#" class="auth-trigger" onclick="event.preventDefault(); openLogin(); closeMobileNav();">Login / Sign Up</a>
+    <a href="#" class="auth-trigger" onclick="event.preventDefault(); openLogin(); closeMobileNav();">Sign Up</a>
   </div>
 
   <!-- ── HERO ── -->
@@ -1761,7 +1814,7 @@
   <div id="loginPopup">
     <div class="login-container">
       <button class="close-login" onclick="closeLogin()">✕</button>
-      <h2>Login / Sign Up</h2>
+      <h2>Sign Up</h2>
       <input type="text" id="username" placeholder="Username / اسم المستخدم">
       <input type="password" id="password" placeholder="Password / كلمة السر">
       
@@ -1986,6 +2039,9 @@
 
       empty.style.display = 'none';
 
+      const currentLang = document.documentElement.lang || 'en';
+      const qtyText = currentLang === 'ar' ? 'الكمية:' : 'Qty:';
+
       cartItems.forEach(item => {
         const div = document.createElement('div');
         div.className = 'cart-item';
@@ -1993,7 +2049,7 @@
           <img src="${item.imgSrc}" alt="${item.name}" />
           <div class="cart-item-info">
             <h4>${item.name}</h4>
-            <div class="cart-item-size">Qty: ${item.qty}</div>
+            <div class="cart-item-size">${qtyText} ${item.qty}</div>
             <div class="cart-item-bottom">
               <span class="cart-item-price">$${item.price * item.qty}</span>
               <button class="cart-item-remove" onclick="removeCartItem(${item.id})">🗑</button>
@@ -2001,6 +2057,10 @@
           </div>`;
         container.appendChild(div);
       });
+      
+      if (typeof translateNode === 'function') {
+        translateNode(container, currentLang);
+      }
     }
 
     function orderViaWhatsApp() {
@@ -2062,23 +2122,125 @@
     }
 
     /* ── LANGUAGE SWITCHER ── */
+    const translations = {
+      "AL-QUDS": "القدس",
+      "Collection": "المجموعة",
+      "About": "من نحن",
+      "Contact": "تواصل معنا",
+      "Sign Up": "تسجيل الدخول",
+      "🛒 Cart": "🛒 العربة",
+      "✦ AL-QUDS LUXURY LINE 2026": "✦ مجموعة القدس الفاخرة ٢٠٢٦",
+      "Redefining": "إعادة تعريف",
+      "Elegance.": "الأناقة.",
+      "Mastering Style.": "إتقان النمط.",
+      "Sophisticated tailoring and premium accessories for the discerning individual.": "خياطة راقية وإكسسوارات ممتازة للأفراد المتميزين.",
+      "View Boutique →": "تصفح المتجر ←",
+      "💬 Bespoke Inquiry": "💬 استفسار خاص",
+      "Scroll": "مرر للأسفل",
+      "1,200+": "١٢٠٠+",
+      "Discerning Clients": "عملاء مميزون",
+      "8": "٨",
+      "Boutique Collections": "تشكيلات المتجر",
+      "100%": "٪١٠٠",
+      "Premium Quality": "جودة عالية",
+      "Fast": "سريع",
+      "Delivery": "التوصيل",
+      "✦ Our Products": "✦ منتجاتنا",
+      "Latest Collection": "أحدث التشكيلات",
+      "Handpicked pieces built for style & comfort": "قطع مختارة بعناية صممت للأناقة والراحة",
+      "All": "الكل",
+      "Suits": "بدل",
+      "Shoes": "أحذية",
+      "Accessories": "إكسسوارات",
+      "BESPOKE": "تفصيل",
+      "Midnight Navy Slim Suit": "بدلة كحلي منتصف الليل",
+      "View": "عرض",
+      "+ Add to Cart": "+ أضف للعربة",
+      "Inquire Now": "استفسر الآن",
+      "EXTRACT": "مستخلص",
+      "Charcoal Italian Wool Suit": "بدلة صوف إيطالي فحمي",
+      "Oxford Leather Shoes": "حذاء أكسفورد جلدي",
+      "Order Now": "اطلب الآن",
+      "LIMITED": "محدود",
+      "Premium Leather Handbag": "حقيبة جلدية فاخرة",
+      "NEW": "جديد",
+      "Striped Premium T-Shirt": "تيشيرت مقلم",
+      "T-Shirt": "تيشيرت",
+      "Buy Now": "شراء الآن",
+      "Classic Tuxedo": "توكسيدو كلاسيكي",
+      "Executive Briefcase": "حقيبة أعمال تنفيذية",
+      "Order via WhatsApp — Fast & Easy": "الطلب عبر واتساب — سريع وسهل",
+      "Order via": "الطلب عبر",
+      "WhatsApp": "واتساب",
+      "— Fast & Easy": "— سريع وسهل",
+      "Get your favorite pieces delivered to your door. Chat with us directly for size, color & custom orders.": "احصل على قطعك المفضلة حتى باب منزلك. تواصل معنا مباشرة لتحديد المقاس واللون أو لطلبات خاصة.",
+      "💬 Chat on WhatsApp": "💬 تواصل عبر واتساب",
+      "AL-QUDS CLOTHING": "أزياء القدس",
+      "Excellence in every stitch. Since 2026. ✦": "التميز في كل غرزة. منذ ٢٠٢٦ ✦",
+      "© 2026 Al-Quds Clothing. All Rights Reserved.": "© 2026 أزياء القدس. جميع الحقوق محفوظة.",
+      "🛒 Your Cart": "🛒 عربة التسوق",
+      "Your cart is empty": "عربة التسوق فارغة",
+      "Total": "الإجمالي",
+      "💬 Order via WhatsApp": "💬 الطلب عبر واتساب",
+      "Qty:": "الكمية:",
+      "Login / دخول": "دخول",
+      "Create Account / إنشاء حساب": "إنشاء حساب",
+      "Username / اسم المستخدم": "اسم المستخدم",
+      "Password / كلمة السر": "كلمة المرور",
+      "Account (Admin)": "الحساب (أدمن)",
+      "🛒 Cart ": "🛒 العربة ",
+      "?? View": "عرض",
+      "💸 الدفع فودافون كاش": "💸 الدفع فودافون كاش",
+      "ابحث عن منتج...": "Search for a product..."
+    };
+
+    function translateNode(node, lang) {
+      if (node.nodeType === 3) {
+        let text = node.nodeValue.trim();
+        if (text) {
+          if (!node.originalText) {
+            node.originalText = node.nodeValue;
+          }
+          let key = node.originalText.trim();
+          if (lang === 'ar' && translations[key]) {
+            node.nodeValue = node.originalText.replace(key, translations[key]);
+          } else if (lang === 'en') {
+            node.nodeValue = node.originalText;
+          }
+        }
+      } else if (node.nodeType === 1) {
+        if (node.id === 'languageSelect' || node.tagName === 'SCRIPT' || node.tagName === 'STYLE') return;
+        if (node.placeholder) {
+          if (!node.originalPlaceholder) node.originalPlaceholder = node.placeholder;
+          let key = node.originalPlaceholder;
+          if (lang === 'ar' && translations[key]) {
+            node.placeholder = translations[key];
+          } else if (lang === 'en') {
+            node.placeholder = key;
+          }
+        }
+        for (let child of node.childNodes) {
+          translateNode(child, lang);
+        }
+      }
+    }
+
+    // Call translation on initial load to match the state if pre-selected
+    document.addEventListener("DOMContentLoaded", () => {
+      const select = document.getElementById("languageSelect");
+      if (select && select.value === "ar") changeLanguage();
+    });
+
     function changeLanguage() {
       const lang = document.getElementById("languageSelect").value;
       if (lang === "ar") {
         document.documentElement.lang = "ar";
         document.documentElement.dir = "rtl";
-        alert("تم تغيير اللغة إلى العربية");
-        // Update some key UI texts
-        const heroTag = document.querySelector('.hero-tag');
-        if(heroTag) heroTag.innerText = "✦ مجموعة جديدة 2026";
-        document.querySelectorAll('.auth-trigger').forEach(el => el.innerText = "تسجيل الدخول / إنشاء حساب");
+        translateNode(document.body, "ar");
       } else {
         document.documentElement.lang = "en";
         document.documentElement.dir = "ltr";
-        alert("Language switched to English");
-        const heroTag = document.querySelector('.hero-tag');
-        if(heroTag) heroTag.innerText = "✦ New Collection 2026";
-        document.querySelectorAll('.auth-trigger').forEach(el => el.innerText = "Login / Sign Up");
+        translateNode(document.body, "en");
       }
     }
   </script>
