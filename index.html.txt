@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZE Fashion</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+}
+
+/* header */
+
+header{
+background:black;
+padding:20px;
+font-size:24px;
+color:gold;
+font-weight:bold;
+}
+
+/* hero */
+
+.hero{
+background:url("https://images.unsplash.com/photo-1523381210434-271e8be1f52b") center/cover;
+height:300px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:35px;
+}
+
+/* products */
+
+.products{
+padding:30px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.card{
+background:#1b1b1b;
+width:200px;
+border-radius:8px;
+overflow:hidden;
+}
+
+.card img{
+width:100%;
+}
+
+.price{
+color:gold;
+margin:5px 0;
+}
+
+button{
+background:gold;
+border:none;
+padding:8px 12px;
+margin-bottom:10px;
+cursor:pointer;
+}
+
+/* whatsapp */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50%;
+text-decoration:none;
+font-size:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ZE Fashion
+</header>
+
+<div class="hero">
+New Collection
+</div>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+<h3>Black T-Shirt</h3>
+<p class="price">$25</p>
+<button>Buy</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c">
+<h3>Hoodie</h3>
+<p class="price">$40</p>
+<button>Buy</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516826957135-700dedea698c">
+<h3>Jacket</h3>
+<p class="price">$60</p>
+<button>Buy</button>
+</div>
+
+</div>
+
+<a class="whatsapp" href="https://wa.me/201002398698?text=مرحبا%20اريد%20طلب%20منتج">💬</a>
+
+</body>
+</html>
