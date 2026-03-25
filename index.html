@@ -8,6 +8,7 @@
   <meta name="description" content="اكتشف مجموعة القدس للملابس الحصرية 2026 – تيشيرتات، هوديز وجاكيتات بريميوم. اطلب عبر واتساب للتوصيل السريع." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1817,10 +1818,29 @@
       <h2>Sign Up</h2>
       <input type="text" id="username" placeholder="Username / اسم المستخدم">
       <input type="password" id="password" placeholder="Password / كلمة السر">
-      
+
       <div class="login-actions">
         <button class="btn-login" onclick="loginUser()">Login / دخول</button>
         <button class="btn-signup" onclick="signupUser()">Create Account / إنشاء حساب</button>
+      </div>
+
+      <!-- Google Sign-In / User Profile area -->
+      <div id="user-profile" style="display: flex; align-items: center; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1);">
+        <div id="g_id_onload"
+             data-client_id="452956702998-ivve5qvsvi174l08a3bbfep4cmkqn6o3.apps.googleusercontent.com"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-callback="handleCredentialResponse"
+             data-auto_prompt="false">
+        </div>
+        <div class="g_id_signin"
+             data-type="standard"
+             data-shape="rectangular"
+             data-theme="outline"
+             data-text="signin_with"
+             data-size="large"
+             data-logo_alignment="left">
+        </div>
       </div>
 
       <p id="loginMessage" class="login-message"></p>
@@ -2084,10 +2104,6 @@
       }
     }
 
-    if (signupBtn) {
-      signupBtn.onclick = openLogin;
-    }
-
     function closeLogin() {
       loginPopup.style.display = "none";
       document.body.style.overflow = "";
@@ -2110,15 +2126,60 @@
     function signupUser() {
       const user = document.getElementById("username").value;
       const pass = document.getElementById("password").value;
-
       if (user === "" || pass === "") {
         loginMsg.innerText = "من فضلك املأ جميع الحقول!";
         return;
       }
-
       alert("تم إنشاء الحساب بنجاح!\nيمكنك الآن تسجيل الدخول.");
       document.getElementById("username").value = "";
       document.getElementById("password").value = "";
+    }
+
+    // Google Sign-In Callback
+    function handleCredentialResponse(response) {
+      const responsePayload = parseJwt(response.credential);
+      localStorage.setItem('user', JSON.stringify(responsePayload));
+
+      // Update #user-profile div in the login popup (no page reload needed)
+      showUserProfile(responsePayload);
+
+      // Also update the nav button
+      const signupBtn = document.getElementById("signupBtn");
+      if (signupBtn) {
+        signupBtn.innerHTML = `<img src="${responsePayload.picture}" style="width:20px; height:20px; border-radius:50%; margin-right:8px; vertical-align:middle;"> ${responsePayload.name}`;
+        signupBtn.onclick = logoutUser;
+      }
+
+      console.log("تم تسجيل الدخول لعميل جديد: " + responsePayload.email);
+    }
+
+    function showUserProfile(user) {
+      const profileDiv = document.getElementById("user-profile");
+      if (!profileDiv) return;
+      profileDiv.innerHTML = `
+        <img src="${user.picture}" style="width:40px; height:40px; border-radius:50%; border:2px solid var(--gold); flex-shrink:0;">
+        <div style="font-family:'Outfit',sans-serif; flex:1;">
+          <span style="display:block; font-weight:700; color:#fff;">أهلاً، ${user.name}</span>
+          <small style="color:var(--muted);">استمتع بالتسوق معنا</small>
+        </div>
+        <button onclick="logoutUser()" style="background:none;border:1px solid rgba(255,255,255,0.15);color:#888;padding:5px 12px;border-radius:20px;cursor:pointer;font-size:12px;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.15)';this.style.color='#888'">خروج</button>
+      `;
+    }
+
+    function logoutUser() {
+      if (confirm("هل تريد تسجيل الخروج؟")) {
+        localStorage.removeItem('user');
+        location.reload();
+      }
+    }
+
+    function parseJwt(token) {
+      var base64Url = token.split('.')[1];
+      var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+      return JSON.parse(jsonPayload);
     }
 
     /* ── LANGUAGE SWITCHER ── */
@@ -2225,8 +2286,24 @@
       }
     }
 
-    // Call translation on initial load to match the state if pre-selected
+    // Check for existing session and translate on initial load
     document.addEventListener("DOMContentLoaded", () => {
+      const savedUser = localStorage.getItem('user');
+      const signupBtn = document.getElementById("signupBtn");
+
+      if (savedUser) {
+        const user = JSON.parse(savedUser);
+        // Restore profile in the login popup if it was open
+        showUserProfile(user);
+        // Restore nav button
+        if (signupBtn) {
+          signupBtn.innerHTML = `<img src="${user.picture}" style="width:20px; height:20px; border-radius:50%; margin-right:8px; vertical-align:middle;"> ${user.name}`;
+          signupBtn.onclick = logoutUser;
+        }
+      } else if (signupBtn) {
+        signupBtn.onclick = openLogin;
+      }
+
       const select = document.getElementById("languageSelect");
       if (select && select.value === "ar") changeLanguage();
     });

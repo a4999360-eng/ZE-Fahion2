@@ -84,6 +84,7 @@ if(isset($_POST['signup_submit'])){
   <meta name="description" content="اكتشف مجموعة القدس للملابس الحصرية 2026 – تيشيرتات، هوديز وجاكيتات بريميوم. اطلب عبر واتساب للتوصيل السريع." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1918,6 +1919,25 @@ if(isset($_POST['signup_submit'])){
           <button type="submit" name="signup_submit" class="btn-signup">Register Account</button>
         </form>
       </div>
+
+      <div style="margin: 20px 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; flex-direction: column; align-items: center;">
+        <div id="g_id_onload"
+             data-client_id="452956702998-ivve5qvsvi174l08a3bbfep4cmkqn6o3.apps.googleusercontent.com"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-callback="handleCredentialResponse"
+             data-auto_prompt="false">
+        </div>
+
+        <div class="g_id_signin"
+             data-type="standard"
+             data-shape="rectangular"
+             data-theme="outline"
+             data-text="signin_with"
+             data-size="large"
+             data-logo_alignment="left">
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2178,14 +2198,38 @@ if(isset($_POST['signup_submit'])){
       }
     }
 
-    if (signupBtn) {
-      signupBtn.onclick = openLogin;
-    }
-
     function closeLogin() {
       loginPopup.style.display = "none";
       document.body.style.overflow = "";
       // Error message is now handled by PHP
+    }
+
+    // Google Sign-In Callback
+    function handleCredentialResponse(response) {
+      const responsePayload = parseJwt(response.credential);
+      localStorage.setItem('user', JSON.stringify(responsePayload));
+      const signupBtn = document.getElementById("signupBtn");
+      if (signupBtn) {
+        signupBtn.innerHTML = `<img src="${responsePayload.picture}" style="width:20px; height:20px; border-radius:50%; margin-right:8px; vertical-align:middle;"> ${responsePayload.name}`;
+      }
+      alert("أهلاً بك يا " + responsePayload.name + "\nتم تسجيل الدخول بنجاح!");
+      location.reload();
+    }
+
+    function logoutUser() {
+      if (confirm("هل تريد تسجيل الخروج؟")) {
+        localStorage.removeItem('user');
+        location.reload();
+      }
+    }
+
+    function parseJwt(token) {
+      var base64Url = token.split('.')[1];
+      var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+      return JSON.parse(jsonPayload);
     }
 
     /* ── LANGUAGE SWITCHER ── */
@@ -2292,8 +2336,16 @@ if(isset($_POST['signup_submit'])){
       }
     }
 
-    // Call translation on initial load to match the state if pre-selected
+    // Check for existing session and translate on initial load
     document.addEventListener("DOMContentLoaded", () => {
+      const savedUser = localStorage.getItem('user');
+      if (savedUser) {
+        const user = JSON.parse(savedUser);
+        const signupBtn = document.getElementById("signupBtn");
+        if (signupBtn) {
+          signupBtn.innerHTML = `<img src="${user.picture}" style="width:20px; height:20px; border-radius:50%; margin-right:8px; vertical-align:middle;"> ${user.name}`;
+        }
+      }
       const select = document.getElementById("languageSelect");
       if (select && select.value === "ar") changeLanguage();
     });
