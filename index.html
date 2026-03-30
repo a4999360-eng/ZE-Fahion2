@@ -1505,7 +1505,7 @@
     <div class="hero-content">
       <div class="hero-tag">✦ AL-QUDS LUXURY LINE 2026</div>
       <h1>Redefining <span class="gold-text">Elegance.</span><br />Mastering Style.</h1>
-      <p class="hero-sub">Sophisticated tailoring and premium accessories for the discerning individual.</p>
+      <p class="hero-sub">Sophisticated collections of winter and summer wear for the discerning individual.</p>
       <div class="hero-btns">
         <button class="btn-primary" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">View Boutique →</button>
         <button class="btn-outline" onclick="window.open('https://wa.me/201002398698')">💬 Bespoke Inquiry</button>
@@ -1553,24 +1553,23 @@
     <!-- Filter Tabs -->
     <div class="filter-tabs">
       <button class="filter-tab active" data-filter="all" onclick="filterCards('all', this)">All</button>
-      <button class="filter-tab" data-filter="suits" onclick="filterCards('suits', this)">Suits</button>
-      <button class="filter-tab" data-filter="shoes" onclick="filterCards('shoes', this)">Shoes</button>
-      <button class="filter-tab" data-filter="accessories" onclick="filterCards('accessories', this)">Accessories</button>
+      <button class="filter-tab" data-filter="winter" onclick="filterCards('winter', this)">Winter Wear</button>
+      <button class="filter-tab" data-filter="summer" onclick="filterCards('summer', this)">Summer Wear</button>
     </div>
 
     <div class="products" id="productGrid">
 
-      <div class="card fade-in" data-category="suits" id="card-suit-1">
+      <div class="card fade-in" data-category="winter" id="card-suit-1">
         <div class="card-img-wrap">
           <span class="card-badge">BESPOKE</span>
           <img src="https://images.unsplash.com/photo-1594932224011-80106759cfa3?w=600&auto=format&fit=crop" alt="Midnight Navy Slim Suit" loading="lazy" />
           <div class="card-overlay">
             <button class="quick-view-btn" onclick="viewProduct(event, this)">View</button>
-            <button class="quick-view-btn" onclick="addToCart(event,'Midnight Navy Slim Suit',450,'suits','https://images.unsplash.com/photo-1594932224011-80106759cfa3?w=120&auto=format&fit=crop')">+ Add to Cart</button>
+            <button class="quick-view-btn" onclick="addToCart(event,'Midnight Navy Slim Suit',450,'winter','https://images.unsplash.com/photo-1594932224011-80106759cfa3?w=120&auto=format&fit=crop')">+ Add to Cart</button>
           </div>
         </div>
         <div class="card-body">
-          <div class="card-category-tag">Suits</div>
+          <div class="card-category-tag">Winter Wear</div>
           <h3>Midnight Navy Slim Suit</h3>
           <div class="card-meta">
             <span class="price">$450</span>
@@ -1580,17 +1579,17 @@
         </div>
       </div>
 
-      <div class="card fade-in" data-category="suits" id="card-suit-2">
+      <div class="card fade-in" data-category="winter" id="card-suit-2">
         <div class="card-img-wrap">
           <span class="card-badge new-badge">EXTRACT</span>
           <img src="https://images.unsplash.com/photo-1593032465175-481ac7f402a1?w=600&auto=format&fit=crop" alt="Charcoal Italian Wool Suit" loading="lazy" />
           <div class="card-overlay">
             <button class="quick-view-btn" onclick="viewProduct(event, this)">View</button>
-            <button class="quick-view-btn" onclick="addToCart(event,'Charcoal Italian Wool Suit',580,'suits','https://images.unsplash.com/photo-1593032465175-481ac7f402a1?w=120&auto=format&fit=crop')">+ Add to Cart</button>
+            <button class="quick-view-btn" onclick="addToCart(event,'Charcoal Italian Wool Suit',580,'winter','https://images.unsplash.com/photo-1593032465175-481ac7f402a1?w=120&auto=format&fit=crop')">+ Add to Cart</button>
           </div>
         </div>
         <div class="card-body">
-          <div class="card-category-tag">Suits</div>
+          <div class="card-category-tag">Winter Wear</div>
           <h3>Charcoal Italian Wool Suit</h3>
           <div class="card-meta">
             <span class="price">$580</span>
@@ -1600,82 +1599,68 @@
         </div>
       </div>
 
-      <div class="card fade-in" data-category="shoes" id="card-shoe-1">
+      <div class="card fade-in" data-category="summer" id="card-summer-khokha">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1542272454315-4c01d7afdf4a?w=600&auto=format&fit=crop" alt="Oxford Leather Shoes" loading="lazy" />
+          <span class="card-badge new-badge">NEW COLLECTION</span>
+          <img src="khokha_1960.jpg" alt="Khokha Kids Summer Set - Model 1960" loading="lazy" />
           <div class="card-overlay">
             <button class="quick-view-btn" onclick="viewProduct(event, this)">View</button>
-            <button class="quick-view-btn" onclick="addToCart(event,'Oxford Leather Shoes',220,'shoes','https://images.unsplash.com/photo-1542272454315-4c01d7afdf4a?w=120&auto=format&fit=crop')">+ Add to Cart</button>
+            <button class="quick-view-btn" onclick="addToCart(event,'Khokha Kids Summer Set 1960',355,'summer','khokha_1960.jpg')">+ Add to Cart</button>
           </div>
         </div>
         <div class="card-body">
-          <div class="card-category-tag">Shoes</div>
-          <h3>Oxford Leather Shoes</h3>
+          <div class="card-category-tag">Summer Wear</div>
+          <div style="font-size: 13px; color: var(--gold); margin-bottom: 5px;">Model: 1960</div>
+          <h3>Khokha Kids Premium Summer Set</h3>
           <div class="card-meta">
-            <span class="price">$220</span>
-            <span class="rating">★★★★★</span>
-          </div>
-          <button class="btn-buy" onclick="buyNow(this)">Order Now</button>
-        </div>
-      </div>
-
-      <div class="card fade-in" data-category="accessories" id="card-acc-1">
-        <div class="card-img-wrap">
-          <span class="card-badge sale-badge">LIMITED</span>
-          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop" alt="Premium Leather Handbag" loading="lazy" />
-          <div class="card-overlay">
-            <button class="quick-view-btn" onclick="viewProduct(event, this)">View</button>
-            <button class="quick-view-btn" onclick="addToCart(event,'Premium Leather Handbag',350,'accessories','https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=120&auto=format&fit=crop')">+ Add to Cart</button>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-category-tag">Accessories</div>
-          <h3>Premium Leather Handbag</h3>
-          <div class="card-meta">
-            <span class="price"><span class="old-price">$450</span>$350</span>
-            <span class="rating">★★★★★</span>
-          </div>
-          <button class="btn-buy" onclick="buyNow(this)">Order Now</button>
-        </div>
-      </div>
-
-      <!-- T-SHIRT 5 -->
-      <div class="card fade-in" data-category="tshirt" id="card-tshirt-5">
-        <div class="card-img-wrap">
-          <span class="card-badge new-badge">NEW</span>
-          <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&auto=format&fit=crop" alt="Striped Premium T-Shirt" loading="lazy" />
-          <div class="card-overlay">
-            <button class="quick-view-btn" onclick="viewProduct(event, this)">?? View</button>
-            <button class="quick-view-btn" onclick="addToCart(event,'Striped Premium T-Shirt',35,'tshirt','https://images.unsplash.com/photo-1562157873-818bc0726f68?w=120&auto=format&fit=crop')">+ Add to Cart</button>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-category-tag">T-Shirt</div>
-          <h3>Striped Premium T-Shirt</h3>
-          <div class="card-meta">
-            <span class="price">$35</span>
+            <span class="price">355 EGP</span>
             <span class="rating">★★★★★</span>
           </div>
           <div class="sizes">
-            <span class="size-chip" onclick="selectSize(this)">S</span>
-            <span class="size-chip active" onclick="selectSize(this)">M</span>
             <span class="size-chip" onclick="selectSize(this)">L</span>
-            <span class="size-chip" onclick="selectSize(this)">XL</span>
+            <span class="size-chip active" onclick="selectSize(this)">XL</span>
+            <span class="size-chip" onclick="selectSize(this)">2XL</span>
           </div>
-          <button class="btn-buy" onclick="buyNow(this)">Buy Now</button>
+          <button class="btn-buy" onclick="buyNow(this)">Inquire Now</button>
         </div>
       </div>
 
-      <div class="card fade-in" data-category="suits" id="card-suit-3">
+      <div class="card fade-in" data-category="summer" id="card-summer-khokha-960">
+        <div class="card-img-wrap">
+          <span class="card-badge new-badge">EXTRACT</span>
+          <img src="khokha_960.jpg" alt="Khokha Kids Summer Set - Model 960" loading="lazy" />
+          <div class="card-overlay">
+            <button class="quick-view-btn" onclick="viewProduct(event, this)">View</button>
+            <button class="quick-view-btn" onclick="addToCart(event,'Khokha Kids Summer Set 960',305,'summer','khokha_960.jpg')">+ Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-category-tag">Summer Wear</div>
+          <div style="font-size: 13px; color: var(--gold); margin-bottom: 5px;">Model: 960</div>
+          <h3>Khokha Kids Boys Summer Set</h3>
+          <div class="card-meta">
+            <span class="price">305 EGP</span>
+            <span class="rating">★★★★★</span>
+          </div>
+          <div class="sizes">
+            <span class="size-chip" onclick="selectSize(this)">10</span>
+            <span class="size-chip active" onclick="selectSize(this)">12</span>
+            <span class="size-chip" onclick="selectSize(this)">14</span>
+          </div>
+          <button class="btn-buy" onclick="buyNow(this)">Inquire Now</button>
+        </div>
+      </div>
+
+      <div class="card fade-in" data-category="winter" id="card-suit-3">
         <div class="card-img-wrap">
           <img src="https://images.unsplash.com/photo-1598808503746-f34c53b9323e?w=600&auto=format&fit=crop" alt="Classic Tuxedo" loading="lazy" />
           <div class="card-overlay">
             <button class="quick-view-btn" onclick="viewProduct(event, this)">View</button>
-            <button class="quick-view-btn" onclick="addToCart(event,'Classic Tuxedo',750,'suits','https://images.unsplash.com/photo-1598808503746-f34c53b9323e?w=120&auto=format&fit=crop')">+ Add to Cart</button>
+            <button class="quick-view-btn" onclick="addToCart(event,'Classic Tuxedo',750,'winter','https://images.unsplash.com/photo-1598808503746-f34c53b9323e?w=120&auto=format&fit=crop')">+ Add to Cart</button>
           </div>
         </div>
         <div class="card-body">
-          <div class="card-category-tag">Suits</div>
+          <div class="card-category-tag">Winter Wear</div>
           <h3>Classic Tuxedo</h3>
           <div class="card-meta">
             <span class="price">$750</span>
@@ -1685,16 +1670,16 @@
         </div>
       </div>
 
-      <div class="card fade-in" data-category="accessories" id="card-acc-2">
+      <div class="card fade-in" data-category="winter" id="card-acc-2">
         <div class="card-img-wrap">
           <img src="https://images.unsplash.com/photo-1627140614032-680f4f95d85c?w=600&auto=format&fit=crop" alt="Executive Briefcase" loading="lazy" />
           <div class="card-overlay">
             <button class="quick-view-btn" onclick="viewProduct(event, this)">View</button>
-            <button class="quick-view-btn" onclick="addToCart(event,'Executive Briefcase',280,'accessories','https://images.unsplash.com/photo-1627140614032-680f4f95d85c?w=120&auto=format&fit=crop')">+ Add to Cart</button>
+            <button class="quick-view-btn" onclick="addToCart(event,'Executive Briefcase',280,'winter','https://images.unsplash.com/photo-1627140614032-680f4f95d85c?w=120&auto=format&fit=crop')">+ Add to Cart</button>
           </div>
         </div>
         <div class="card-body">
-          <div class="card-category-tag">Accessories</div>
+          <div class="card-category-tag">Winter Wear</div>
           <h3>Executive Briefcase</h3>
           <div class="card-meta">
             <span class="price">$280</span>
@@ -2194,7 +2179,7 @@
       "Redefining": "إعادة تعريف",
       "Elegance.": "الأناقة.",
       "Mastering Style.": "إتقان النمط.",
-      "Sophisticated tailoring and premium accessories for the discerning individual.": "خياطة راقية وإكسسوارات ممتازة للأفراد المتميزين.",
+      "Sophisticated collections of winter and summer wear for the discerning individual.": "تشكيلات راقية من ملابس الشتاء والصيف للأفراد المتميزين.",
       "View Boutique →": "تصفح المتجر ←",
       "💬 Bespoke Inquiry": "💬 استفسار خاص",
       "Scroll": "مرر للأسفل",
@@ -2210,9 +2195,8 @@
       "Latest Collection": "أحدث التشكيلات",
       "Handpicked pieces built for style & comfort": "قطع مختارة بعناية صممت للأناقة والراحة",
       "All": "الكل",
-      "Suits": "بدل",
-      "Shoes": "أحذية",
-      "Accessories": "إكسسوارات",
+      "Winter Wear": "ملابس شتوي",
+      "Summer Wear": "ملابس صيفي",
       "BESPOKE": "تفصيل",
       "Midnight Navy Slim Suit": "بدلة كحلي منتصف الليل",
       "View": "عرض",
